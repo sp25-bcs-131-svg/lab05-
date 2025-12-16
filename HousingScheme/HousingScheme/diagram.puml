@@ -1,0 +1,77 @@
+@startuml
+
+    class CityHousing {
+        -HousingSociety[] societies
+        -int societyCount
+        +addSociety(HousingSociety s)
+        +findSociety(String name)
+        +getGlobalStats()
+    }
+
+    class HousingSociety {
+        -String name
+        -Block[] blocks
+        -int blockCount
+        +addBlock(Block b)
+        +getBlock(String name)
+        +generateReports()
+    }
+
+    class Block {
+        -String blockName
+        -Plot[][] plots  <<Jagged>>
+        -Park[] parks
+        -CommercialMarket market
+        +initializeGrid()
+        +getPlot(String id)
+    }
+
+    class CommercialMarket {
+        -Shop[] shops
+        -int totalShops
+        +getAvailableShops()
+    }
+
+    class Shop {
+        -String id
+        -double price
+        -boolean isBooked
+        +book()
+        +cancel()
+    }
+
+    class Park {
+        -ShapeType shape
+        -double area
+        +getArea()
+    }
+
+    class Plot {
+        #String id
+        #PlotType type
+        #ShapeType shape
+        #boolean isBooked
+        #double width
+        #double depth
+        +calculateArea()
+        +getPrice()
+        +book()
+        +cancel()
+    }
+
+    class CornerPlot {
+        -double width2
+        -double depth2
+        +calculateArea()
+        +getPrice() <<Override +8%>>
+    }
+
+
+    CityHousing o-- "1..*" HousingSociety : Aggregates
+    HousingSociety *-- "1..*" Block : Composes
+    Block *-- "5 rows" Plot : Composes (Jagged Grid)
+    Block *-- "1..2" Park : Composes
+    Block *-- "1" CommercialMarket : Composes
+    CommercialMarket *-- "12..20" Shop : Composes
+    Plot <|-- CornerPlot : Inherits
+@enduml
